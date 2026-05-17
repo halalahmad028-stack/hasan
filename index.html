@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rías Baixas — Restaurant & Marisquería · Ferreries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0d0a;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --gold-dark: #9a7a2a;
+    --ocean: #1a3a4a;
+    --ocean-mid: #2a5a6e;
+    --rust: #8b3a2a;
+    --sand: #d4c4a0;
+    --text-muted: #6b6050;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  body:hover .cursor-ring { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.6s ease;
+  }
+  nav.scrolled {
+    background: rgba(15,13,10,0.96);
+    backdrop-filter: blur(12px);
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 48px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold-light); }
+  .nav-reserve {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    padding: 11px 28px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .nav-reserve:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(42,90,110,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 70%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #0f0d0a 0%, #12201a 40%, #0f1a22 70%, #0f0d0a 100%);
+  }
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+  /* Decorative waves */
+  .hero-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 180px;
+    overflow: hidden;
+  }
+  .hero-wave svg { width: 100%; height: 100%; }
+  /* Floating shells / decorative circles */
+  .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+    animation: floatCircle 8s ease-in-out infinite;
+  }
+  .deco-circle:nth-child(1) { width: 600px; height: 600px; top: -200px; right: -150px; animation-delay: 0s; }
+  .deco-circle:nth-child(2) { width: 350px; height: 350px; bottom: 50px; left: -100px; animation-delay: -3s; border-color: rgba(201,168,76,0.08); }
+  .deco-circle:nth-child(3) { width: 200px; height: 200px; top: 30%; right: 15%; animation-delay: -5s; border-color: rgba(201,168,76,0.06); }
+  @keyframes floatCircle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+    display: block;
+  }
+  .hero-subtitle {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-top: 24px;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+  .hero-cta {
+    display: inline-flex;
+    gap: 24px;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+  .btn-primary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    padding: 16px 44px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-101%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-ghost {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.5);
+    padding: 16px 44px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 1s 1.3s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: scrollDrop 2s ease-in-out infinite;
+  }
+  @keyframes scrollDrop {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    50.01% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  .scroll-text {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION DEFAULTS */
+  section { position: relative; }
+  .section-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  /* ABOUT */
+  .about {
+    padding: 140px 60px;
+    background: var(--ink);
+  }
+  .about-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: center;
+  }
+  .about-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.8);
+    margin-top: 32px;
+  }
+  .about-text p + p { margin-top: 20px; }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 56px;
+  }
+  .stat-box {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 32px 28px;
+    transition: background 0.4s;
+  }
+  .stat-box:hover { background: rgba(201,168,76,0.1); }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 8px;
+    display: block;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-frame {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+  .about-img-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+      rgba(26,58,74,0.6) 0%,
+      rgba(201,168,76,0.15) 50%,
+      rgba(26,58,74,0.4) 100%);
+    z-index: 1;
+  }
+  .about-img-bg {
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(42,90,110,0.8) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 70%, rgba(139,58,42,0.4) 0%, transparent 50%),
+      linear-gradient(180deg, #0a1a22 0%, #1a3a2a 50%, #0a0f12 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-img-icon {
+    font-size: 8rem;
+    opacity: 0.15;
+    position: absolute;
+    z-index: 0;
+  }
+  .about-img-overlay-text {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    right: 40px;
+    z-index: 2;
+  }
+  .about-img-overlay-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+  .about-img-overlay-text cite {
+    display: block;
+    font-style: normal;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 12px;
+  }
+  .about-corner {
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-top: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+  .about-corner-bl {
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 80px; height: 80px;
+    border-bottom: 2px solid rgba(201,168,76,0.4);
+    border-left: 2px solid rgba(201,168,76,0.4);
+  }
+
+  /* SIGNATURE DISHES */
+  .menu-section {
+    padding: 140px 60px;
+    background: linear-gradient(180deg, var(--ink) 0%, #0d1a14 40%, #0a1520 100%);
+  }
+  .menu-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 80px;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .dish-card {
+    position: relative;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(201,168,76,0.08);
+    padding: 48px 40px;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    cursor: none;
+  }
+  .dish-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.5s ease;
+  }
+  .dish-card:hover { background: rgba(201,168,76,0.04); border-color: rgba(201,168,76,0.2); }
+  .dish-card:hover::before { transform: scaleX(1); }
+  .dish-emoji { font-size: 2.2rem; margin-bottom: 24px; display: block; }
+  .dish-category {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .dish-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .dish-desc {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.55);
+    margin-bottom: 24px;
+  }
+  .dish-divider {
+    width: 30px; height: 1px;
+    background: rgba(201,168,76,0.3);
+    margin-bottom: 16px;
+  }
+  .dish-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    opacity: 0.7;
+  }
+  .dish-card.featured {
+    background: rgba(201,168,76,0.06);
+    border-color: rgba(201,168,76,0.2);
+    grid-column: span 1;
+  }
+  .dish-badge {
+    position: absolute;
+    top: 24px; right: 24px;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    padding: 5px 12px;
+  }
+
+  /* EXPERIENCE / AMBIANCE */
+  .experience {
+    padding: 0;
+    overflow: hidden;
+  }
+  .exp-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+  .exp-visual {
+    position: relative;
+    background: linear-gradient(135deg, #0a2030 0%, #1a4a3a 50%, #0d2020 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .exp-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+  .exp-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(201,168,76,0.3) 30px,
+      rgba(201,168,76,0.3) 31px
+    );
+  }
+  .exp-big-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    position: absolute;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .exp-icon-group {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .exp-icon-group .main-icon { font-size: 5rem; display: block; margin-bottom: 16px; }
+  .exp-icon-group p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold-light);
+    opacity: 0.8;
+  }
+  .exp-content {
+    background: var(--cream);
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .exp-content .section-label { color: var(--gold-dark); }
+  .exp-content .section-label::before { background: var(--gold-dark); }
+  .exp-content .section-title { color: var(--ink); }
+  .exp-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(15,13,10,0.75);
+    margin-top: 28px;
+  }
+  .exp-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .exp-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .exp-feature-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .exp-feature-text strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .exp-feature-text span {
+    font-size: 0.82rem;
+    color: rgba(15,13,10,0.6);
+    line-height: 1.6;
+  }
+
+  /* REVIEWS */
+  .reviews {
+    padding: 140px 60px;
+    background: #0a0e10;
+    position: relative;
+    overflow: hidden;
+  }
+  .reviews::before {
+    content: '"';
+    position: absolute;
+    top: -60px;
+    left: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .reviews-inner { max-width: 1300px; margin: 0 auto; }
+  .reviews-header { text-align: center; margin-bottom: 80px; }
+  .reviews-header .section-label { justify-content: center; }
+  .reviews-header .section-label::before { display: none; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 52px 44px;
+    position: relative;
+    transition: all 0.4s ease;
+  }
+  .review-card:hover {
+    background: rgba(201,168,76,0.04);
+    border-color: rgba(201,168,76,0.2);
+    transform: translateY(-4px);
+  }
+  .review-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 28px;
+  }
+  .review-stars span { color: var(--gold); font-size: 0.9rem; }
+  .review-quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    line-height: 0.5;
+    color: var(--gold);
+    opacity: 0.3;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.85);
+    margin-bottom: 36px;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .review-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ocean-mid), var(--ocean));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    flex-shrink: 0;
+  }
+  .review-author-info strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+  }
+  .review-author-info span {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+  .review-google-badge {
+    position: absolute;
+    top: 28px; right: 28px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0.6;
+  }
+
+  /* LOCATION & HOURS */
+  .location-section {
+    padding: 140px 60px;
+    background: var(--ocean);
+    position: relative;
+    overflow: hidden;
+  }
+  .location-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 0% 100%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 100% 0%, rgba(15,13,10,0.5) 0%, transparent 60%);
+  }
+  .location-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+  .location-map {
+    aspect-ratio: 4/3;
+    background:
+      linear-gradient(135deg, rgba(42,90,110,0.8) 0%, rgba(26,58,74,1) 100%);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .map-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  .map-pin { font-size: 3.5rem; }
+  .map-placeholder p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--gold-light);
+    text-align: center;
+  }
+  .map-placeholder span {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    text-align: center;
+  }
+  .map-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .location-info { padding-top: 20px; }
+  .info-block { margin-bottom: 48px; }
+  .info-block h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .info-block p, .info-block address {
+    font-style: normal;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.8);
+    line-height: 1.8;
+  }
+  .hours-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 24px;
+  }
+  .hours-day {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 6px 0;
+  }
+  .hours-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(245,240,232,0.8);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+  .location-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(201,168,76,0.15);
+    margin-bottom: 48px;
+  }
+
+  /* RESERVE */
+  .reserve-section {
+    padding: 140px 60px;
+    background: var(--ink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .reserve-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+  .reserve-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .reserve-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .ornament-line {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .ornament-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
+  .ornament-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  .reserve-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+  .reserve-title em { font-style: italic; color: var(--gold-light); }
+  .reserve-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.8;
+    margin-bottom: 56px;
+  }
+  .reserve-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .reserve-phone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--cream);
+    text-decoration: none;
+    padding: 16px 36px;
+    border: 1px solid rgba(201,168,76,0.2);
+    transition: all 0.3s ease;
+  }
+  .reserve-phone:hover { border-color: var(--gold); color: var(--gold-light); }
+  .reserve-phone .phone-icon { font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    background: #070605;
+    padding: 80px 60px 48px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand .logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .footer-brand .tagline {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .footer-brand p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.45);
+    line-height: 1.8;
+  }
+  .footer-col h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-col address {
+    font-style: normal;
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 2;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+  .footer-bottom p {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.25);
+  }
+  .footer-bottom p a { color: var(--gold); text-decoration: none; opacity: 0.6; }
+  .footer-social {
+    display: flex;
+    gap: 20px;
+  }
+  .footer-social a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* GOLD LINE SEPARATOR */
+  .gold-separator {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(201,168,76,0.4) 30%, rgba(201,168,76,0.4) 70%, transparent 100%);
+  }
+
+  /* SCROLLING MARQUEE */
+  .marquee-section {
+    overflow: hidden;
+    padding: 28px 0;
+    background: rgba(201,168,76,0.06);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 32px;
+    padding: 0 40px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .marquee-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; opacity: 0.5; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* MOBILE */
+  @media (max-width: 1024px) {
+    nav { padding: 24px 32px; }
+    nav.scrolled { padding: 16px 32px; }
+    .nav-links { display: none; }
+    .about, .menu-section, .reviews, .location-section, .reserve-section { padding: 80px 32px; }
+    .about-inner { grid-template-columns: 1fr; gap: 60px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .exp-banner { grid-template-columns: 1fr; }
+    .exp-visual { min-height: 300px; }
+    .exp-content { padding: 60px 40px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .location-inner { grid-template-columns: 1fr; gap: 60px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+    .reserve-actions { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Rías Baixas</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <a href="#reserve" class="nav-reserve"><span>Reserve a Table</span></a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="deco-circle"></div>
+  <div class="deco-circle"></div>
+  <div class="deco-circle"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Marisquería · Ferreries · Menorca</p>
+    <h1 class="hero-title">
+      Rías<br>
+      <em>Baixas</em>
+    </h1>
+    <p class="hero-subtitle">Seafood &nbsp;·&nbsp; Paella &nbsp;·&nbsp; Tapas &nbsp;·&nbsp; Fine Wines</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary"><span>Explore the Menu</span></a>
+      <a href="#reserve" class="btn-ghost">Make a Reservation</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,20 1440,80 L1440,180 L0,180 Z" fill="#0f0d0a" opacity="0.8"/>
+      <path d="M0,100 C360,40 720,140 1080,80 C1260,50 1380,100 1440,120 L1440,180 L0,180 Z" fill="#0f0d0a"/>
+    </svg>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Fresh Seafood <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Galician Wines <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Paella Extraordinaire <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Michelin-Level Service <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Tapas Maison <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Local Flavours <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Ferreries, Menorca <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fresh Seafood <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Galician Wines <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Paella Extraordinaire <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Michelin-Level Service <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Tapas Maison <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Local Flavours <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Ferreries, Menorca <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-label reveal">Our Story</div>
+      <h2 class="section-title reveal reveal-delay-1">Where the <em>Ocean</em><br>Meets the Table</h2>
+      <p class="reveal reveal-delay-2">
+        At Rías Baixas, we bring the spirit of Galicia's ria coastline to the heart of Ferreries. 
+        Our kitchen honours the sea — its rhythms, its bounty, its soul — translating the day's finest catch 
+        into dishes that linger in memory long after the last bite.
+      </p>
+      <p class="reveal reveal-delay-3">
+        From the legendary paella that recalls a grandmother's kitchen, to tapas crafted with the precision 
+        of a sommelier pairing each morsel to local wines — every detail here is intentional. 
+        Every guest, a priority.
+      </p>
+      <div class="about-stats reveal reveal-delay-4">
+        <div class="stat-box">
+          <span class="stat-number">★ 5</span>
+          <span class="stat-label">Guest Rating</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Fresh Daily</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">Vins</span>
+          <span class="stat-label">Locaux Sélectionnés</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">♡</span>
+          <span class="stat-label">Michelin-Level Service</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal reveal-delay-2">
+      <div class="about-corner"></div>
+      <div class="about-corner-bl"></div>
+      <div class="about-img-frame">
+        <div class="about-img-bg">
+          <span class="about-img-icon">🦞</span>
+        </div>
+        <div class="about-img-overlay-text">
+          <p>"Le service de Michelin — le beau garçon est vraiment professionnel."</p>
+          <cite>— Louis, Local Guide · ★★★★★</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-separator"></div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <div class="menu-header">
+      <div>
+        <div class="section-label reveal">Signature Dishes</div>
+        <h2 class="section-title reveal reveal-delay-1">A Menu Born<br>from the <em>Sea</em></h2>
+      </div>
+      <a href="#reserve" class="btn-ghost reveal reveal-delay-2">Book Your Table</a>
+    </div>
+    <div class="menu-grid">
+      <div class="dish-card featured reveal">
+        <div class="dish-badge">Chef's Pride</div>
+        <span class="dish-emoji">🥘</span>
+        <div class="dish-category">Signature</div>
+        <h3 class="dish-name">Paella de Mariscos</h3>
+        <p class="dish-desc">Our legendary saffron paella, slow-cooked over open flame with the freshest shellfish. 
+        "Il m'a rappelé la paella de ma maman" — the highest compliment we could ever receive.</p>
+        <div class="dish-divider"></div>
+        <span class="dish-note">The dish that wins hearts.</span>
+      </div>
+      <div class="dish-card reveal reveal-delay-1">
+        <span class="dish-emoji">🦑</span>
+        <div class="dish-category">From the Sea</div>
+        <h3 class="dish-name">Pescados del Día</h3>
+        <p class="dish-desc">The ocean's gift, presented simply. Our daily fish selection celebrates the catch in all its natural glory — grilled, roasted, or poached to perfection.</p>
+        <div class="dish-divider"></div>
+        <span class="dish-note">Changes with the tide.</span>
+      </div>
+      <div class="dish-card reveal reveal-delay-2">
+        <span class="dish-emoji">🍷</span>
+        <div class="dish-category">Wine Cellar</div>
+        <h3 class="dish-name">Vins Locaux</h3>
+        <p class="dish-desc">A curated selection of local and Galician wines, hand-picked to complement the sea's bounty. Our sommelier knows exactly which bottle transforms a meal into a memory.</p>
+        <div class="dish-divider"></div>
+        <span class="dish-note">Pairing perfection.</span>
+      </div>
+      <div class="dish-card reveal">
+        <span class="dish-emoji">🫙</span>
+        <div class="dish-category">Starters</div>
+        <h3 class="dish-name">Tapas de la Casa</h3>
+        <p class="dish-desc">Our tapas are not an afterthought — they are a destination. Assembled from the island's finest ingredients, each bite is a conversation starter. Strongly recommended by all.</p>
+        <div class="dish-divider"></div>
+        <span class="dish-note">Order more than you think you need.</span>
+      </div>
+      <div class="dish-card reveal reveal-delay-1">
+        <span class="dish-emoji">🦐</span>
+        <div class="dish-category">Galician Classics</div>
+        <h3 class="dish-name">Gambas al Ajillo</h3>
+        <p class="dish-desc">Plump prawns sizzling in golden olive oil with garlic and a whisper of chilli. A Galician classic, executed with a care that can only come from genuine passion for the craft.</p>
+        <div class="dish-divider"></div>
+        <span class="dish-note">Simple. Flawless.</span>
+      </div>
+      <div class="dish-card reveal reveal-delay-2">
+        <span class="dish-emoji">🍮</span>
+        <div class="dish-category">Dessert</div>
+        <h3 class="dish-name">Postres del Día</h3>
+        <p class="dish-desc">A sweet finish that honours the seasons and the island. Our daily desserts are made in-house, changing with what's freshest and most beautiful from the local market.</p>
+        <div class="dish-divider"></div>
+        <span class="dish-note">Ask your server — they'll know.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="exp-banner">
+    <div class="exp-visual">
+      <div class="exp-pattern"></div>
+      <div class="exp-big-text">Service</div>
+      <div class="exp-icon-group">
+        <span class="main-icon">🌊</span>
+        <p>Warmth beyond the ordinary</p>
+      </div>
+    </div>
+    <div class="exp-content">
+      <div class="section-label reveal">The Experience</div>
+      <h2 class="section-title reveal reveal-delay-1">Service That<br><em>Surprises</em></h2>
+      <p class="reveal reveal-delay-2">
+        In an era of transactional dining, Rías Baixas is a reminder of what hospitality truly means. 
+        Our team treats every guest as a personal visitor — attentive without intrusion, 
+        knowledgeable without arrogance, warm without performance.
+      </p>
+      <div class="exp-features">
+        <div class="exp-feature reveal reveal-delay-1">
+          <span class="exp-feature-icon">🤝</span>
+          <div class="exp-feature-text">
+            <strong>Personal Welcome</strong>
+            <span>Greeted like a regular from your very first visit</span>
+          </div>
+        </div>
+        <div class="exp-feature reveal reveal-delay-2">
+          <span class="exp-feature-icon">🐟</span>
+          <div class="exp-feature-text">
+            <strong>Fresh Daily</strong>
+            <span>The sea delivers — we prepare it the same morning</span>
+          </div>
+        </div>
+        <div class="exp-feature reveal reveal-delay-3">
+          <span class="exp-feature-icon">🍾</span>
+          <div class="exp-feature-text">
+            <strong>Expert Pairing</strong>
+            <span>Local wines curated to elevate every dish</span>
+          </div>
+        </div>
+        <div class="exp-feature reveal reveal-delay-4">
+          <span class="exp-feature-icon">✨</span>
+          <div class="exp-feature-text">
+            <strong>Impeccable Detail</strong>
+            <span>Every table, every moment — nothing overlooked</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <div class="section-label reveal">Guest Voices</div>
+      <h2 class="section-title reveal reveal-delay-1">Words from<br>Those Who <em>Know</em></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <span class="review-quote-mark">"</span>
+        <p class="review-text">
+          If you love fish dishes, this is the address for you in Ferreries. 
+          Friendly welcome and truly excellent service — they take care of you at every moment.
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">DG</div>
+          <div class="review-author-info">
+            <strong>David Grondein</strong>
+            <span>Local Guide · 51 reviews</span>
+          </div>
+        </div>
+        <div class="review-google-badge">🌟 Google Review</div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <span class="review-quote-mark">"</span>
+        <p class="review-text">
+          Everything is perfect. Truly impeccable service. The paella — extraordinary. 
+          The local wine, the tapas — we strongly recommend them. The paella brought back 
+          the taste of my mother's cooking.
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">RF</div>
+          <div class="review-author-info">
+            <strong>Rose &amp; Fred</strong>
+            <span>Local Guide · 170 reviews</span>
+          </div>
+        </div>
+        <div class="review-google-badge">🌟 Google Review</div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <span class="review-quote-mark">"</span>
+        <p class="review-text">
+          A quality restaurant with Michelin-level service. The host is truly professional — 
+          his welcome and attitude are remarkable. Increasingly rare to find in a tourist area. Bravo.
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">LO</div>
+          <div class="review-author-info">
+            <strong>Louis</strong>
+            <span>Local Guide · 376 reviews · 2,180 photos</span>
+          </div>
+        </div>
+        <div class="review-google-badge">🌟 Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-separator"></div>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div class="location-inner">
+    <div class="location-map reveal">
+      <div class="map-grid-lines"></div>
+      <div class="map-placeholder">
+        <span class="map-pin">📍</span>
+        <p>Rías Baixas</p>
+        <span>Ferreries, Menorca</span>
+      </div>
+    </div>
+    <div class="location-info">
+      <div class="section-label reveal">Find Us</div>
+      <h2 class="section-title reveal reveal-delay-1">Come <em>Find Us</em><br>in Ferreries</h2>
+      <div class="location-divider" style="margin-top:40px;"></div>
+      <div class="info-block reveal reveal-delay-1">
+        <h3>Address</h3>
+        <address>Ferreries, Menorca<br>Balearic Islands, Spain</address>
+      </div>
+      <div class="info-block reveal reveal-delay-2">
+        <h3>Opening Hours</h3>
+        <div class="hours-grid">
+          <span class="hours-day">Mon – Fri</span>
+          <span class="hours-time">13:00 – 15:30 &nbsp;·&nbsp; 20:00 – 23:00</span>
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time">13:00 – 16:00 &nbsp;·&nbsp; 20:00 – 23:30</span>
+          <span class="hours-day">Sunday</span>
+          <span class="hours-time">13:00 – 16:30</span>
+        </div>
+      </div>
+      <div class="info-block reveal reveal-delay-3">
+        <h3>Reservations</h3>
+        <p>Recommended for weekends &amp; evenings.<br>Walk-ins welcome when available.</p>
+      </div>
+      <a href="#reserve" class="btn-primary reveal reveal-delay-4" style="display:inline-block; margin-top:8px;"><span>Reserve Your Table</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="reserve-section" id="reserve">
+  <div class="reserve-bg"></div>
+  <div class="reserve-inner">
+    <div class="reserve-ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line right"></div>
+    </div>
+    <h2 class="reserve-title reveal">Join Us for<br>an <em>Unforgettable</em> Evening</h2>
+    <p class="reserve-sub reveal reveal-delay-1">
+      Reserve your table at Rías Baixas and discover why our guests return again and again — 
+      drawn back by the taste of the sea and the warmth of a welcome that feels like home.
+    </p>
+    <div class="reserve-actions reveal reveal-delay-2">
+      <a href="tel:+34971000000" class="reserve-phone">
+        <span class="phone-icon">📞</span>
+        Call to Reserve
+      </a>
+      <a href="mailto:hello@riasbaixas.com" class="btn-primary"><span>Email Us</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Rías Baixas</span>
+        <p class="tagline">Restaurant &amp; Marisquería</p>
+        <p>Where Galicia meets Menorca. A place of honest cooking, exceptional service, and the kind of warmth that turns strangers into regulars.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#menu">The Menu</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li><a href="#">Mon–Fri Lunch: 13–15:30</a></li>
+          <li><a href="#">Mon–Fri Dinner: 20–23</a></li>
+          <li><a href="#">Sat: 13–16 / 20–23:30</a></li>
+          <li><a href="#">Sunday: 13–16:30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <address>
+          Ferreries, Menorca<br>
+          Balearic Islands<br>
+          Spain<br><br>
+          <a href="tel:+34971000000" style="color:var(--gold); text-decoration:none;">+34 971 000 000</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Rías Baixas Restaurant. All rights reserved. &nbsp;·&nbsp; <a href="#">Privacy Policy</a></p>
+      <div class="footer-social">
+        <a href="#" title="Instagram">ig</a>
+        <a href="#" title="Facebook">fb</a>
+        <a href="#" title="TripAdvisor">ta</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animate() {
+    cursor.style.left = (mx - 5) + 'px';
+    cursor.style.top = (my - 5) + 'px';
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = (rx - 18) + 'px';
+    ring.style.top = (ry - 18) + 'px';
+    requestAnimationFrame(animate);
+  })();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2.5)'; ring.style.transform = 'scale(1.5)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; });
+  });
+
+  // NAV SCROLL
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // SCROLL REVEAL
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
